@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson: #E10600;
+  --color-crimson-deep: #8B0000;
+  --color-surface: #FAFAFB;
+  --color-ink: #0F0F12;
+  --font-display: "Montserrat", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FFFFFF;
+    color: #0F0F12;
+    font-family: "Inter", sans-serif;
+    scroll-behavior: auto;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Montserrat", sans-serif;
+  }
+}
+
+/* Custom cursor mode on desktop */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F0F0F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D4DC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E10600;
+}
+
+@keyframes spin3d {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Light sweep animation */
+@keyframes lightSweep {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 250% 0;
+  }
+}
+
+.text-sweep {
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.85) 32%,
+    #FFFFFF 48%,
+    #FF4D47 52%,
+    rgba(255, 255, 255, 0.85) 68%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lightSweep 2.4s ease-in-out infinite;
+}
+
+/* Subtle architectural dot grid for tactile depth */
+.bg-editorial-grid {
+  background-image: radial-gradient(rgba(17, 17, 19, 0.075) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Magnetic element smooth return */
+[data-magnetic] {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+/* Crisp 2D primary button with subtle 3D lift */
+.btn-crimson-editorial {
+  position: relative;
+  overflow: hidden;
+  background: #E10600;
+  color: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(225, 6, 0, 0.28);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-crimson-editorial:hover {
+  transform: translateY(-2px);
+  background: #C40500;
+  box-shadow: 0 16px 36px rgba(225, 6, 0, 0.38);
+}
+
+/* Subtle 3D section wrapper */
+.section-3d-stage {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-sweep {
+    animation: none;
+    background: none;
+    color: #FFFFFF;
+  }
+}
