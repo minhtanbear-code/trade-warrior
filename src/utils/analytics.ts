@@ -5,7 +5,9 @@ declare global {
   }
 }
 
-const GA_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim();
+const GA_ID = (
+  (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) || 'G-DRNB7MNRPL'
+).trim();
 
 let initialized = false;
 
