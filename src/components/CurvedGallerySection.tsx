@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import { type PointerEvent as ReactPointerEvent, useRef, useState } from 'react';
+import { useIsMobile } from '../hooks/useDeviceAndMotion';
 import { useLightbox } from './ui/lightboxContext';
 
 type EffectMode = 'off' | 'prism' | 'curve';
@@ -44,15 +45,16 @@ const GALLERY_ITEMS = [
 ];
 
 /**
- * Gallery 3D toàn màn hình có thể kéo/vuốt qua lại (Draggable 3D Cinema Carousel):
- * - Kéo chuột/ngón tay trái-phải hoặc bấm nút ← → để trượt thẻ ảnh qua cung tròn 3D
- * - Bấm vào thẻ đang chọn để mở ảnh lớn toàn màn hình (Lightbox)
- * - Thanh điều khiển nổi kính mờ: Tắt | Lăng kính | Uốn + thanh trượt Mức độ %
+ * SECTION 04 – GÓC NHÌN 3D (Trade Warrior 2.0):
+ * - Gallery 3D thực sự có chiều sâu (perspective + translateZ + rotateY)
+ * - Phương án responsive riêng cho mobile (390px) và desktop (1366/1440px), không méo ảnh hay tràn ngang
+ * - Kéo chuột/vuốt, bấm nút trái/phải, bấm ảnh trung tâm để phóng to Lightbox
  */
 export function CurvedGallerySection() {
+  const isMobile = useIsMobile();
   const openLightbox = useLightbox();
   const [mode, setMode] = useState<EffectMode>('curve');
-  const [intensity, setIntensity] = useState<number>(72);
+  const [intensity, setIntensity] = useState<number>(70);
   const [activeIndex, setActiveIndex] = useState<number>(2);
   const [dragOffset, setDragOffset] = useState<number>(0);
   const [dragging, setDragging] = useState<boolean>(false);
@@ -80,7 +82,7 @@ export function CurvedGallerySection() {
     if (!dragRef.current.active) return;
     const dx = e.clientX - dragRef.current.startX;
     dragRef.current.moved = Math.abs(dx);
-    setDragOffset(dx / 230);
+    setDragOffset(dx / (isMobile ? 190 : 250));
   };
 
   const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -90,8 +92,8 @@ export function CurvedGallerySection() {
     setDragging(false);
     setDragOffset(0);
 
-    if (dx < -45) stepTo(activeIndex + 1);
-    else if (dx > 45) stepTo(activeIndex - 1);
+    if (dx < -42) stepTo(activeIndex + 1);
+    else if (dx > 42) stepTo(activeIndex - 1);
 
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
@@ -116,26 +118,25 @@ export function CurvedGallerySection() {
     <section
       id="gallery"
       data-transition
-      className="relative flex min-h-[86vh] w-full flex-col justify-between overflow-hidden bg-[#0A0A0D] py-16 px-6 sm:px-10 text-white"
+      className="bg-tech-grid-dark relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#101116] pt-24 pb-12 px-5 sm:px-8 text-white"
     >
-      {/* Ánh sáng đỏ rạp phim phía sau */}
+      {/* Ánh sáng đỏ tinh tế phía sau sân khấu */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E10600]/18 blur-[140px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E10600]/14 blur-[140px]"
       />
 
-      {/* Đầu section: Tiêu đề + Nút chuyển trái/phải */}
+      {/* Đầu section: Tiêu đề + Điều hướng trái/phải */}
       <div
         data-reveal
-        className="relative z-20 mx-auto flex w-full max-w-[1400px] flex-wrap items-end justify-between gap-6"
+        className="relative z-20 mx-auto flex w-full max-w-[1320px] flex-wrap items-end justify-between gap-6"
       >
         <div>
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[#E10600]">
-            KHOẢNH KHẮC ĐẤU TRƯỜNG · KÉO ĐỂ TRƯỢT
+          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E10600]">
+            04 · GÓC NHÌN 3D · KÉO HOẶC BẤM ĐỂ CHUYỂN
           </p>
-          <h2 className="text-3xl sm:text-5xl font-normal tracking-[-0.03em] leading-[1.08] text-white">
-            Uốn theo
-            <span className="block text-white/55">góc nhìn 3D của bạn</span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-white">
+            Uốn theo <span className="text-white/60">góc nhìn 3D</span>
           </h2>
         </div>
 
@@ -146,13 +147,15 @@ export function CurvedGallerySection() {
             onClick={() => stepTo(activeIndex - 1)}
             disabled={activeIndex === 0}
             aria-label="Ảnh trước"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition hover:border-[#E10600] hover:bg-[#E10600] disabled:opacity-30 cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/18 bg-white/[0.06] text-white backdrop-blur-md transition hover:border-[#E10600] hover:bg-[#E10600] disabled:opacity-30 cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <span className="font-mono text-xs text-white/65 px-2">
-            {String(activeIndex + 1).padStart(2, '0')} /{' '}
-            {String(GALLERY_ITEMS.length).padStart(2, '0')}
+          <span className="font-mono text-xs text-[#858B98] px-2">
+            <span className="text-white font-semibold">
+              {String(activeIndex + 1).padStart(2, '0')}
+            </span>{' '}
+            / {String(GALLERY_ITEMS.length).padStart(2, '0')}
           </span>
           <button
             type="button"
@@ -160,49 +163,59 @@ export function CurvedGallerySection() {
             onClick={() => stepTo(activeIndex + 1)}
             disabled={activeIndex === GALLERY_ITEMS.length - 1}
             aria-label="Ảnh tiếp theo"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition hover:border-[#E10600] hover:bg-[#E10600] disabled:opacity-30 cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/18 bg-white/[0.06] text-white backdrop-blur-md transition hover:border-[#E10600] hover:bg-[#E10600] disabled:opacity-30 cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
       </div>
 
-      {/* Sân khấu Carousel 3D kéo-thả trực tiếp */}
+      {/* Sân khấu 3D Carousel tương tác */}
       <div
         data-cursor={dragging ? 'Trượt' : 'Kéo'}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className={`relative z-10 my-8 flex h-[340px] sm:h-[400px] w-full select-none items-center justify-center touch-pan-y ${
+        className={`relative z-10 my-6 flex h-[320px] sm:h-[380px] lg:h-[410px] w-full select-none items-center justify-center touch-pan-y ${
           dragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
-        style={{ perspective: '1150px' }}
+        style={{ perspective: '1200px' }}
       >
         {GALLERY_ITEMS.map((item, idx) => {
           const offset = idx - virtualCenter;
           const absOff = Math.abs(offset);
           const isCenter = idx === activeIndex;
+          const isVisible = absOff <= (isMobile ? 1.8 : 2.6);
 
-          const translateX = offset * 255;
+          const stepX = isMobile ? 215 : 295;
+          const translateX = offset * stepX;
           const rotY =
-            mode === 'curve' ? offset * -20 * factor : mode === 'prism' ? offset * 14 * factor : 0;
-          const transZ = mode === 'curve' ? -absOff * 75 * factor : -absOff * 20;
-          const skewY = mode === 'prism' ? offset * 4.5 * factor : 0;
-          const scale = isCenter ? 1.04 : Math.max(0.78, 1 - absOff * 0.08);
-          const opacity = Math.max(0.2, 1 - absOff * 0.25);
+            mode === 'curve'
+              ? offset * -22 * factor
+              : mode === 'prism'
+                ? offset * 14 * factor
+                : 0;
+          const transZ =
+            mode === 'curve' ? -absOff * (isMobile ? 65 : 95) * factor : -absOff * 24;
+          const skewY = mode === 'prism' ? offset * 4 * factor : 0;
+          const scale = isCenter ? 1.03 : Math.max(0.78, 1 - absOff * 0.09);
+          const opacity = isVisible ? Math.max(0.22, 1 - absOff * 0.28) : 0;
 
           return (
             <article
               key={item.id}
               data-cursor={isCenter ? 'Phóng to' : 'Chọn'}
               onClick={() => handleCardClick(idx)}
-              className={`group absolute h-[290px] w-[225px] sm:h-[360px] sm:w-[275px] overflow-hidden rounded-2xl border bg-[#151519] shadow-[0_26px_65px_rgba(0,0,0,0.7)] ${
-                isCenter ? 'border-[#E10600]' : 'border-white/15 hover:border-white/40'
+              className={`group absolute h-[270px] w-[260px] sm:h-[330px] sm:w-[340px] lg:h-[360px] lg:w-[400px] overflow-hidden rounded-2xl border bg-[#171920] shadow-[0_28px_70px_rgba(0,0,0,0.65)] ${
+                isCenter
+                  ? 'border-[#E10600]/80 shadow-[0_30px_75px_rgba(0,0,0,0.75),0_0_32px_rgba(225,6,0,0.2)]'
+                  : 'border-white/14 hover:border-white/35'
               }`}
               style={{
                 zIndex: 20 - Math.round(absOff * 4),
                 opacity,
+                pointerEvents: isVisible ? 'auto' : 'none',
                 transform: `translateX(${translateX.toFixed(1)}px) translateZ(${transZ.toFixed(
                   1
                 )}px) rotateY(${rotY.toFixed(1)}deg) skewY(${skewY.toFixed(
@@ -218,21 +231,21 @@ export function CurvedGallerySection() {
                 alt={item.title}
                 draggable={false}
                 loading="lazy"
-                className="h-full w-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover object-center pointer-events-none transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101116]/90 via-[#101116]/20 to-transparent" />
 
               {isCenter && (
-                <span className="pointer-events-none absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-md">
+                <span className="pointer-events-none absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#101116]/60 text-white backdrop-blur-md">
                   <Expand className="h-3.5 w-3.5" />
                 </span>
               )}
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
                 <span className="font-mono text-[10px] font-semibold tracking-widest text-[#E10600]">
                   {item.meta}
                 </span>
-                <p className="mt-1 text-sm font-medium text-white leading-snug line-clamp-2">
+                <p className="mt-1 text-sm sm:text-base font-medium text-white leading-snug line-clamp-2">
                   {item.title}
                 </p>
               </div>
@@ -241,7 +254,7 @@ export function CurvedGallerySection() {
         })}
       </div>
 
-      {/* Thanh chấm chuyển nhanh + Thanh điều khiển kính mờ ở đáy */}
+      {/* Chấm chuyển nhanh & Thanh điều khiển kính mờ */}
       <div className="relative z-20 flex flex-col items-center gap-4">
         <div className="flex items-center gap-2">
           {GALLERY_ITEMS.map((item, idx) => (
@@ -259,9 +272,9 @@ export function CurvedGallerySection() {
 
         <div
           data-reveal
-          className="mx-auto flex w-full max-w-xl flex-wrap items-center justify-between gap-4 rounded-full border border-white/20 bg-white/95 px-4 py-2.5 text-[#111113] shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          className="mx-auto flex w-full max-w-xl flex-wrap items-center justify-between gap-4 rounded-full border border-white/15 bg-white/94 px-4 py-2 text-[#101116] shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl"
         >
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             {(
               [
                 { id: 'off', label: 'Tắt' },
@@ -276,7 +289,7 @@ export function CurvedGallerySection() {
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                   mode === btn.id
                     ? 'bg-[#E10600] text-white'
-                    : 'text-[#111113]/65 hover:text-[#111113]'
+                    : 'text-[#858B98] hover:text-[#101116]'
                 }`}
               >
                 {btn.label}
@@ -284,7 +297,7 @@ export function CurvedGallerySection() {
             ))}
           </div>
 
-          <label className="flex items-center gap-3 pr-2 text-xs font-medium text-[#111113]/75">
+          <label className="flex items-center gap-3 pr-2 text-xs font-medium text-[#858B98]">
             <span>Mức độ</span>
             <input
               type="range"
@@ -295,7 +308,7 @@ export function CurvedGallerySection() {
               onChange={(e) => setIntensity(Number(e.target.value))}
               className="w-24 sm:w-28 accent-[#E10600] cursor-pointer disabled:opacity-40"
             />
-            <span className="font-mono font-semibold text-[#111113] w-8 text-right">
+            <span className="font-mono font-semibold text-[#101116] w-8 text-right">
               {intensity}%
             </span>
           </label>

@@ -12,10 +12,9 @@ interface AwardsSectionProps {
 }
 
 /**
- * Phần Giải thưởng tương tác kiểu Awwwards:
- * - Bộ lọc trực tiếp theo năm (Tất cả / 2026 / 2025 / 2024)
- * - Khi rê chuột lên từng dòng giải thưởng, ảnh thực tế của giải đó nổi lên và lướt mượt theo con trỏ chuột
- * - Bấm vào bất kỳ giải nào để mở ảnh nhận giải toàn màn hình (Lightbox)
+ * SECTION 05 – THÀNH TÍCH (Trade Warrior 2.0):
+ * - Giữ nguyên toàn bộ 4 số liệu & 5 giải thưởng thực tế + bộ lọc theo năm
+ * - Nâng cấp card thống kê, badge giải thưởng, viền/bóng đổ và ảnh nổi bám chuột khi hover
  */
 export function AwardsSection({ reducedMotion }: AwardsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -47,7 +46,7 @@ export function AwardsSection({ reducedMotion }: AwardsSectionProps) {
 
         gsap.to(obj, {
           val: target,
-          duration: 1.4,
+          duration: 1.3,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: el,
@@ -68,7 +67,7 @@ export function AwardsSection({ reducedMotion }: AwardsSectionProps) {
     if (reducedMotion || !previewRef.current) return;
     previewRef.current.style.transform = `translate(${e.clientX + 24}px, ${
       e.clientY - 110
-    }px) rotate(2.5deg)`;
+    }px) rotate(2deg)`;
   };
 
   const handleAwardClick = (award: Award) => {
@@ -89,24 +88,23 @@ export function AwardsSection({ reducedMotion }: AwardsSectionProps) {
       id="awards"
       data-transition
       ref={sectionRef}
-      className="relative bg-white py-28 sm:py-36 px-6 sm:px-10 border-t border-black/6"
+      className="bg-tech-grid-light relative flex min-h-[100svh] items-center bg-[#F5F6F8] py-24 px-5 sm:px-8"
     >
-      <div className="mx-auto max-w-[1320px]">
+      <div className="mx-auto w-full max-w-[1320px]">
         <div
           data-reveal
-          className="flex flex-col justify-between gap-6 md:flex-row md:items-end pb-12 border-b border-black/10"
+          className="flex flex-col justify-between gap-6 md:flex-row md:items-end pb-10"
         >
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E10600]">
-              Dấu ấn đấu trường · Bấm để xem ảnh thật
+            <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E10600]">
+              05 · THÀNH TÍCH · BẤM ĐỂ XEM ẢNH THẬT
             </p>
-            <h2 className="text-4xl sm:text-5xl lg:text-[4rem] font-normal tracking-[-0.035em] leading-[1.05] text-[#111113]">
-              Bảng vàng
-              <span className="block font-semibold text-[#E10600]">thành tích</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.1] text-[#101116]">
+              Bảng vàng <span className="text-[#E10600]">thành tích</span>
             </h2>
           </div>
 
-          {/* Bộ lọc theo năm tương tác */}
+          {/* Bộ lọc theo năm */}
           <div className="flex flex-wrap items-center gap-2">
             {years.map((yr) => {
               const active = selectedYear === yr;
@@ -119,7 +117,7 @@ export function AwardsSection({ reducedMotion }: AwardsSectionProps) {
                   className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                     active
                       ? 'bg-[#E10600] text-white shadow-[0_8px_20px_rgba(225,6,0,0.28)]'
-                      : 'border border-black/12 bg-white text-[#111113]/65 hover:border-[#E10600] hover:text-[#E10600]'
+                      : 'border border-[#101116]/12 bg-white text-[#858B98] hover:border-[#E10600] hover:text-[#101116]'
                   }`}
                 >
                   {yr === 'ALL' ? 'Tất cả' : yr}
@@ -129,34 +127,36 @@ export function AwardsSection({ reducedMotion }: AwardsSectionProps) {
           </div>
         </div>
 
-        {/* 4 chỉ số bộ đếm tăng dần */}
+        {/* 4 thẻ thống kê hiện đại */}
         <div
           data-reveal
-          className="grid grid-cols-2 gap-8 py-14 lg:grid-cols-4 border-b border-black/10"
+          className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 pb-10"
         >
           {AWARD_STATS.map((stat) => (
             <div
               key={stat.id}
-              className="group rounded-2xl border border-transparent p-3 transition hover:border-black/8 hover:bg-[#FAFAFC]"
+              className="group rounded-2xl border border-[#101116]/8 bg-white p-5 sm:p-6 shadow-[0_10px_28px_rgba(16,17,22,0.04)] transition duration-250 hover:-translate-y-0.5 hover:border-[#E10600]/40"
             >
               <div
-                className="stat-counter text-4xl sm:text-6xl font-normal tracking-[-0.04em] text-[#111113] group-hover:text-[#E10600] transition-colors"
+                className="stat-counter font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#101116] group-hover:text-[#E10600] transition-colors"
                 data-target={stat.value}
                 data-suffix={stat.suffix ?? ''}
               >
                 {stat.value}
                 {stat.suffix ?? ''}
               </div>
-              <p className="mt-2 text-xs sm:text-sm text-[#111113]/55">{stat.label}</p>
+              <p className="mt-2 text-xs sm:text-sm font-medium text-[#858B98]">
+                {stat.label}
+              </p>
             </div>
           ))}
         </div>
 
-        {/* Danh sách giải thưởng: Rê chuột hiện ảnh nổi, Bấm để mở Lightbox */}
+        {/* Danh sách giải thưởng dạng card sắc nét */}
         <div
           onMouseMove={handleListMouseMove}
           onMouseLeave={() => setHoveredAward(null)}
-          className="awards-list divide-y divide-black/8"
+          className="awards-list space-y-3"
         >
           {visibleAwards.map((award) => (
             <article
@@ -164,47 +164,43 @@ export function AwardsSection({ reducedMotion }: AwardsSectionProps) {
               data-cursor={award.photo ? 'Xem ảnh' : undefined}
               onMouseEnter={() => setHoveredAward(award)}
               onClick={() => handleAwardClick(award)}
-              className="group grid grid-cols-1 items-center gap-4 py-7 transition-all duration-200 hover:bg-[#FAFAFC] hover:px-5 sm:px-3 md:grid-cols-12 cursor-pointer rounded-2xl"
+              className="group grid grid-cols-1 items-center gap-4 rounded-2xl border border-[#101116]/8 bg-white p-5 sm:px-6 sm:py-5 shadow-[0_8px_24px_rgba(16,17,22,0.035)] transition-all duration-250 hover:-translate-y-0.5 hover:border-[#E10600]/45 hover:shadow-[0_16px_38px_rgba(225,6,0,0.09)] md:grid-cols-12 cursor-pointer"
             >
               <div className="md:col-span-2 flex items-center gap-3">
-                <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E10600]/10 text-[#E10600] transition-colors group-hover:bg-[#E10600] group-hover:text-white ${
-                    reducedMotion ? '' : 'group-hover:animate-[spin3d_1.4s_ease-in-out]'
-                  }`}
-                >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E10600]/10 text-[#E10600] transition-colors group-hover:bg-[#E10600] group-hover:text-white">
                   <Trophy className="h-4 w-4" />
                 </span>
-                <span className="font-mono text-sm font-medium text-[#111113]/55">
+                <span className="font-mono text-sm font-semibold text-[#858B98] group-hover:text-[#101116]">
                   {award.year}
                 </span>
               </div>
 
               <div className="md:col-span-6">
-                <h3 className="text-lg sm:text-xl font-medium tracking-tight text-[#111113] group-hover:text-[#E10600] transition-colors">
+                <h3 className="font-display text-base sm:text-lg font-bold tracking-tight text-[#101116] group-hover:text-[#E10600] transition-colors">
                   {award.competition}
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm text-[#111113]/55">
+                <p className="mt-1 text-xs sm:text-sm text-[#858B98]">
                   {award.organizer}
                 </p>
               </div>
 
               <div className="md:col-span-4 flex items-center justify-between md:justify-end gap-3">
-                <span className="inline-block rounded-full border border-[#E10600]/25 bg-[#E10600]/6 px-4 py-1.5 text-xs font-semibold text-[#E10600] group-hover:bg-[#E10600] group-hover:text-white transition-colors">
+                <span className="inline-block rounded-full border border-[#E10600]/25 bg-[#E10600]/[0.07] px-4 py-1.5 text-xs font-semibold text-[#E10600] group-hover:bg-[#E10600] group-hover:text-white transition-colors">
                   {award.achievement}
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-[#111113]/30 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E10600]" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#858B98] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E10600]" />
               </div>
             </article>
           ))}
         </div>
       </div>
 
-      {/* Thẻ ảnh nổi bám theo chuột trên màn hình desktop */}
+      {/* Thẻ ảnh nổi bám theo chuột trên Desktop */}
       {!reducedMotion && (
         <div
           ref={previewRef}
           aria-hidden="true"
-          className={`pointer-events-none fixed left-0 top-0 z-40 hidden lg:block h-48 w-64 overflow-hidden rounded-2xl border-2 border-white bg-[#111113] shadow-[0_24px_60px_rgba(0,0,0,0.28)] transition-opacity duration-200 ${
+          className={`pointer-events-none fixed left-0 top-0 z-40 hidden lg:block h-48 w-64 overflow-hidden rounded-2xl border-2 border-white bg-[#101116] shadow-[0_24px_60px_rgba(16,17,22,0.3)] transition-opacity duration-200 ${
             hoveredAward?.photo ? 'opacity-100' : 'opacity-0'
           }`}
         >

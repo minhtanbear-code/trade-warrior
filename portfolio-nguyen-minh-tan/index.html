@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NGUYỄN MINH TÂN — Portfolio | Trưởng nhóm Trade Warrior</title>
+    <meta
+      name="description"
+      content="Portfolio cá nhân của Nguyễn Minh Tân — Trưởng nhóm Trade Warrior. Bản lĩnh thực chiến, tư duy chiến lược và dẫn dắt đội ngũ."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Floating Glass Navigation (thích ứng tự động theo section sáng / tối giống Trade Warrior) -->
+    <header class="tw-header" id="navbar">
+      <div class="tw-nav-wrap">
+        <a href="#hero" class="tw-brand" aria-label="Trang chủ Nguyễn Minh Tân">
+          <span class="tw-brand-badge">NMT</span>
+          <span class="tw-brand-name">
+            NGUYỄN <span class="text-crimson">MINH TÂN</span>
+          </span>
+        </a>
+
+        <nav class="tw-pill-nav" aria-label="Điều hướng chính">
+          <a href="#hero" data-section="hero" class="active">Tổng quan</a>
+          <a href="#showcase" data-section="showcase">Thực chiến</a>
+          <a href="#leadership" data-section="leadership">Lãnh đạo</a>
+          <a href="#awards" data-section="awards">Thành tích</a>
+          <a href="#contact" data-section="contact">Liên hệ</a>
+        </nav>
+
+        <div class="tw-nav-actions">
+          <button class="tw-btn-print" id="printCvBtn" type="button">
+            Xuất CV PDF
+          </button>
+          <a href="#contact" class="tw-btn-contact">
+            <span>Kết nối</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            class="tw-hamburger"
+            id="menuToggle"
+            type="button"
+            aria-label="Mở menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tw-mobile-menu" id="mobileMenu" aria-hidden="true">
+        <a href="#hero">Tổng quan</a>
+        <a href="#showcase">Thực chiến &amp; Dự án</a>
+        <a href="#leadership">Lãnh đạo &amp; Năng lực</a>
+        <a href="#awards">Bảng vàng thành tích</a>
+        <a href="#contact">Liên hệ</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECTION 01: HERO (Light Tech Grid) -->
+      <section id="hero" class="tw-section tw-light bg-tech-grid-light hero-section" data-theme-section="light">
+        <div class="hero-ambient-ring ring-1" aria-hidden="true"></div>
+        <div class="hero-ambient-ring ring-2" aria-hidden="true"></div>
+
+        <div class="tw-container hero-grid">
+          <div class="hero-copy reveal">
+            <div class="tw-eyebrow-pill">
+              <span class="pulse-dot"></span>
+              <span>TRƯỞNG NHÓM TRADE WARRIOR · ĐH NGUYỄN TẤT THÀNH</span>
+            </div>
+
+            <h1 class="hero-title">
+              Kỷ luật, tốc độ<br />
+              và <span class="text-crimson">bản lĩnh</span><br />
+              thực chiến.
+            </h1>
+
+            <p class="hero-subtitle">
+              Tôi là <strong>Nguyễn Minh Tân</strong> — người giữ lửa và định hướng chiến lược cho
+              <strong>Trade Warrior</strong> qua các đấu trường học thuật, kinh doanh số và khởi nghiệp sáng tạo
+              tại TP. Hồ Chí Minh.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#showcase" class="tw-btn-primary">
+                <span>Xem hồ sơ thực chiến</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#awards" class="tw-btn-secondary">Bảng vàng thành tích</a>
+            </div>
+          </div>
+
+          <!-- Orbital Profile Card (Signature Trade Warrior Orbital Ring + Leader Card) -->
+          <div class="hero-visual reveal" style="--delay: 120ms">
+            <div class="orbital-stage">
+              <div class="orbit-ring orbit-outer" aria-hidden="true"></div>
+              <div class="orbit-ring orbit-inner" aria-hidden="true"></div>
+
+              <div class="leader-card">
+                <div class="leader-card-media">
+                  <img
+                    src="./assets/avatar.jpg"
+                    alt="Nguyễn Minh Tân — Trưởng nhóm Trade Warrior"
+                    class="leader-photo"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="leader-monogram" aria-hidden="true">
+                    <span class="monogram-letters">NMT</span>
+                    <span class="monogram-sub">Đặt ảnh chân dung tại assets/avatar.jpg</span>
+                  </div>
+                  <span class="leader-badge">TEAM LEADER</span>
+                </div>
+
+                <div class="leader-card-body">
+                  <div class="leader-meta-top">
+                    <div>
+                      <h2>Nguyễn Minh Tân</h2>
+                      <p>Chiến lược Kinh doanh &amp; Kinh tế số</p>
+                    </div>
+                    <span class="tw-chip">TW-01</span>
+                  </div>
+
+                  <div class="leader-specs">
+                    <div>
+                      <span>Đơn vị</span>
+                      <strong>Khoa QTKD (FBA) · ĐH NTT</strong>
+                    </div>
+                    <div>
+                      <span>Đội hình dẫn dắt</span>
+                      <strong>14 Chiến binh nòng cốt</strong>
+                    </div>
+                  </div>
+
+                  <p class="leader-quote">
+                    “Luôn tin rằng kỷ luật, tốc độ thích nghi và tinh thần đồng đội là vũ khí sắc bén nhất.”
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILTED RED MARQUEE STRIP (Signature Trade Warrior) -->
+      <div class="marquee-wrap marquee-red" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>CHIẾN LƯỢC THỰC CHIẾN</span><span class="star">✦</span>
+            <span>NGUYỄN MINH TÂN</span><span class="star">✦</span>
+            <span>TRADE WARRIOR LEADER</span><span class="star">✦</span>
+            <span>KINH DOANH SỐ</span><span class="star">✦</span>
+            <span>ĐỔI MỚI SÁNG TẠO</span><span class="star">✦</span>
+          </div>
+          <div class="marquee-group">
+            <span>CHIẾN LƯỢC THỰC CHIẾN</span><span class="star">✦</span>
+            <span>NGUYỄN MINH TÂN</span><span class="star">✦</span>
+            <span>TRADE WARRIOR LEADER</span><span class="star">✦</span>
+            <span>KINH DOANH SỐ</span><span class="star">✦</span>
+            <span>ĐỔI MỚI SÁNG TẠO</span><span class="star">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 02: THỰC CHIẾN & DỰ ÁN (Dark Tech Grid) -->
+      <section id="showcase" class="tw-section tw-dark bg-tech-grid-dark" data-theme-section="dark">
+        <div class="tw-container">
+          <div class="section-header-flex reveal">
+            <div>
+              <p class="tw-mono-eyebrow">02 · THỰC CHIẾN · DỰ ÁN &amp; CASE STUDY</p>
+              <h2 class="tw-heading text-white">
+                Những bài toán <span class="text-crimson">chiến lược</span> đã triển khai
+              </h2>
+            </div>
+
+            <div class="tw-filter-bar" role="tablist" aria-label="Lọc dự án">
+              <button class="tw-filter-btn dark active" data-filter="all" type="button">Tất cả</button>
+              <button class="tw-filter-btn dark" data-filter="startup" type="button">Khởi nghiệp</button>
+              <button class="tw-filter-btn dark" data-filter="digital" type="button">Kinh doanh số</button>
+              <button class="tw-filter-btn dark" data-filter="strategy" type="button">Chiến lược</button>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <article class="dark-project-card reveal" data-category="startup">
+              <div class="dark-card-media">
+                <img src="./assets/poster-1.jpg" alt="Dự án Khởi nghiệp NIIC Lần X" loading="lazy" />
+                <span class="card-tag">KHỞI NGHIỆP · 2026</span>
+              </div>
+              <div class="dark-card-body">
+                <h3>Mô hình Thương mại Bền vững — NIIC Lần X</h3>
+                <p>
+                  Xây dựng đề án khởi nghiệp từ nghiên cứu thị trường thực tế, tối ưu chuỗi cung ứng và hoàn thiện
+                  mô hình tài chính 3 năm.
+                </p>
+                <div class="dark-card-foot">
+                  <span class="result-badge">Giải Tiềm năng</span>
+                  <button
+                    class="card-detail-btn open-project"
+                    type="button"
+                    data-title="Mô hình Thương mại Bền vững — NIIC Lần X"
+                    data-meta="Trưởng nhóm &amp; Kiến trúc sư Chiến lược · 2026"
+                    data-image="./assets/poster-1.jpg"
+                    data-summary="Đề án tham dự Ngày hội Khởi nghiệp &amp; Tìm kiếm Ý tưởng Sáng tạo lần X do NIIC &amp; ĐH Nguyễn Tất Thành tổ chức. Tập trung giải quyết bài toán kết nối nguồn cung và chuẩn hóa trải nghiệm khách hàng mục tiêu."
+                    data-impact="Đạt Giải Tiềm năng; được hội đồng chuyên môn đánh giá cao về tính thực thi tài chính và lộ trình Go-to-Market."
+                  >
+                    Chi tiết <span>↗</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="dark-project-card reveal" data-category="digital" style="--delay: 80ms">
+              <div class="dark-card-media">
+                <img src="./assets/poster-2.jpg" alt="Cuộc thi Kinh doanh Số lần 1" loading="lazy" />
+                <span class="card-tag">KINH DOANH SỐ · 2026</span>
+              </div>
+              <div class="dark-card-body">
+                <h3>Chiến lược Tăng trưởng Đa kênh — Kinh doanh Số</h3>
+                <p>
+                  Thiết kế hệ thống chuyển đổi số cho doanh nghiệp bán lẻ vừa và nhỏ, tích hợp dữ liệu hành vi và tối ưu
+                  chi phí thu hút khách hàng (CAC).
+                </p>
+                <div class="dark-card-foot">
+                  <span class="result-badge">Chung kết · Giải Tiềm năng</span>
+                  <button
+                    class="card-detail-btn open-project"
+                    type="button"
+                    data-title="Chiến lược Tăng trưởng Đa kênh — Kinh doanh Số"
+                    data-meta="Trưởng nhóm &amp; Digital Strategist · 2026"
+                    data-image="./assets/poster-2.jpg"
+                    data-summary="Bài thi vòng Chung kết Cuộc thi Kinh doanh Số lần 1 (Khoa QTKD &amp; CLB Kinh tế số NDEC). Xây dựng bản đồ hành trình khách hàng số và mô phỏng hiệu quả ngân sách truyền thông."
+                    data-impact="Vượt qua các vòng loại để góp mặt tại Chung kết và giành Giải Tiềm năng."
+                  >
+                    Chi tiết <span>↗</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="dark-project-card reveal" data-category="startup" style="--delay: 160ms">
+              <div class="dark-card-media">
+                <img src="./assets/poster-3.jpg" alt="Từ Giảng đường đến Kinh doanh số" loading="lazy" />
+                <span class="card-tag">ĐỔI MỚI SÁNG TẠO · 2026</span>
+              </div>
+              <div class="dark-card-body">
+                <h3>Giải pháp “Từ Giảng đường đến Kinh doanh số”</h3>
+                <p>
+                  Phát triển dự án đổi mới sáng tạo kết hợp nền tảng thương mại điện tử và quản trị vận hành tinh gọn
+                  cho nhóm sản phẩm sinh viên.
+                </p>
+                <div class="dark-card-foot">
+                  <span class="result-badge">Vinh danh Đổi mới Sáng tạo</span>
+                  <button
+                    class="card-detail-btn open-project"
+                    type="button"
+                    data-title="Giải pháp “Từ Giảng đường đến Kinh doanh số”"
+                    data-meta="Project Lead · IISC &amp; NIIC · 2026"
+                    data-image="./assets/poster-3.jpg"
+                    data-summary="Dự án được vinh danh tại Chuyên đề &amp; Trao giải “Từ Giảng đường đến Kinh doanh số” do IISC, NIIC &amp; ĐH Nguyễn Tất Thành phối hợp tổ chức."
+                    data-impact="Được vinh danh là Dự án Đổi mới Sáng tạo tiêu biểu năm 2026."
+                  >
+                    Chi tiết <span>↗</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="dark-project-card reveal" data-category="strategy" style="--delay: 240ms">
+              <div class="dark-card-media">
+                <img src="./assets/poster-4.jpg" alt="Business Case Tài chính FBA" loading="lazy" />
+                <span class="card-tag">CHIẾN LƯỢC · 2025</span>
+              </div>
+              <div class="dark-card-body">
+                <h3>Business Case Tài chính &amp; Mở rộng Thị trường</h3>
+                <p>
+                  Phân tích báo cáo tài chính, kiểm soát rủi ro dòng tiền và đề xuất phương án tái cấu trúc danh mục sản
+                  phẩm tại đấu trường FBA.
+                </p>
+                <div class="dark-card-foot">
+                  <span class="result-badge">Giải Ba Chung cuộc</span>
+                  <button
+                    class="card-detail-btn open-project"
+                    type="button"
+                    data-title="Business Case Tài chính &amp; Mở rộng Thị trường"
+                    data-meta="Team Leader &amp; Case Analyst · 2025"
+                    data-image="./assets/poster-4.jpg"
+                    data-summary="Giải quyết tình huống tài chính &amp; kinh doanh chuyên sâu tại Cuộc thi Học thuật FBA. Đưa ra kịch bản định giá và cân đối vốn lưu động trong giai đoạn mở rộng."
+                    data-impact="Giành Giải Ba Chung cuộc trước hội đồng giảng viên và đại diện doanh nghiệp."
+                  >
+                    Chi tiết <span>↗</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- OUTLINE MARQUEE STRIP (Signature Trade Warrior Outline Variant) -->
+      <div class="marquee-wrap marquee-outline" aria-hidden="true">
+        <div class="marquee-track reverse">
+          <div class="marquee-group">
+            <span>KỶ LUẬT</span><span class="star">✦</span>
+            <span>TỐC ĐỘ THÍCH NGHI</span><span class="star">✦</span>
+            <span>TINH THẦN ĐỒNG ĐỘI</span><span class="star">✦</span>
+            <span>TƯ DUY DỮ LIỆU</span><span class="star">✦</span>
+          </div>
+          <div class="marquee-group">
+            <span>KỶ LUẬT</span><span class="star">✦</span>
+            <span>TỐC ĐỘ THÍCH NGHI</span><span class="star">✦</span>
+            <span>TINH THẦN ĐỒNG ĐỘI</span><span class="star">✦</span>
+            <span>TƯ DUY DỮ LIỆU</span><span class="star">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 03: LÃNH ĐẠO & NĂNG LỰC (Light Tech Grid) -->
+      <section id="leadership" class="tw-section tw-light bg-tech-grid-light" data-theme-section="light">
+        <div class="tw-container">
+          <div class="section-header-flex reveal">
+            <div>
+              <p class="tw-mono-eyebrow">03 · ĐỊNH HƯỚNG &amp; NĂNG LỰC CỐT LÕI</p>
+              <h2 class="tw-heading">
+                Dẫn dắt bằng <span class="text-crimson">tư duy hệ thống</span>
+              </h2>
+            </div>
+            <p class="section-lead-right">
+              Kết hợp phân tích số liệu thị trường, hoạch định mô hình kinh doanh và điều phối đội ngũ 14 thành viên
+              qua các vòng thi áp lực cao.
+            </p>
+          </div>
+
+          <div class="competency-grid">
+            <article class="tw-light-card reveal">
+              <span class="card-num">01</span>
+              <h3>Chiến lược &amp; Business Case</h3>
+              <p>Bóc tách cấu trúc ngành, định vị giá trị, thiết kế Unit Economics và lộ trình Go-to-Market khả thi.</p>
+              <div class="tag-row">
+                <span>Porter / SWOT</span>
+                <span>Unit Economics</span>
+                <span>GTM Strategy</span>
+              </div>
+            </article>
+
+            <article class="tw-light-card reveal" style="--delay: 80ms">
+              <span class="card-num">02</span>
+              <h3>Kinh doanh Số &amp; Tăng trưởng</h3>
+              <p>Xây dựng phễu chuyển đổi đa kênh, tối ưu CAC/LTV và ứng dụng công cụ số vào vận hành bán lẻ.</p>
+              <div class="tag-row">
+                <span>Digital Funnel</span>
+                <span>Omnichannel</span>
+                <span>E-Commerce</span>
+              </div>
+            </article>
+
+            <article class="tw-light-card reveal" style="--delay: 160ms">
+              <span class="card-num">03</span>
+              <h3>Lãnh đạo Đội ngũ 14 Thành viên</h3>
+              <p>Phân vai theo thế mạnh, tổ chức sprint giải case, kiểm soát tiến độ và giữ vững tinh thần đồng đội.</p>
+              <div class="tag-row">
+                <span>Leadership</span>
+                <span>Sprint Planning</span>
+                <span>Cross-functional</span>
+              </div>
+            </article>
+
+            <article class="tw-light-card reveal" style="--delay: 240ms">
+              <span class="card-num">04</span>
+              <h3>Pitching &amp; Phản biện Q&amp;A</h3>
+              <p>Chuyển hóa số liệu phức tạp thành câu chuyện thuyết phục trước ban giám khảo và doanh nghiệp.</p>
+              <div class="tag-row">
+                <span>Storytelling</span>
+                <span>Pitch Deck</span>
+                <span>Q&amp;A Defense</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: BẢNG VÀNG THÀNH TÍCH (Light Tech Grid + Hover Floating Preview) -->
+      <section id="awards" class="tw-section tw-light bg-tech-grid-light awards-section" data-theme-section="light">
+        <div class="tw-container">
+          <div class="section-header-flex reveal">
+            <div>
+              <p class="tw-mono-eyebrow">04 · THÀNH TÍCH · BẤM ĐỂ XEM ẢNH THẬT</p>
+              <h2 class="tw-heading">
+                Bảng vàng <span class="text-crimson">thành tích</span>
+              </h2>
+            </div>
+
+            <div class="tw-filter-bar" role="tablist" aria-label="Lọc thành tích theo năm">
+              <button class="tw-filter-btn light active" data-year="ALL" type="button">Tất cả</button>
+              <button class="tw-filter-btn light" data-year="2026" type="button">2026</button>
+              <button class="tw-filter-btn light" data-year="2025" type="button">2025</button>
+              <button class="tw-filter-btn light" data-year="2024" type="button">2024</button>
+            </div>
+          </div>
+
+          <!-- 4 Stat Counters -->
+          <div class="stats-grid reveal">
+            <div class="stat-card">
+              <div class="stat-val"><span class="counter" data-target="12" data-suffix="+">0+</span></div>
+              <div class="stat-lbl">Giải thưởng đạt được</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val"><span class="counter" data-target="18" data-suffix="+">0+</span></div>
+              <div class="stat-lbl">Cuộc thi đã chinh chiến</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val"><span class="counter" data-target="14" data-suffix="">0</span></div>
+              <div class="stat-lbl">Chiến binh nòng cốt</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val"><span class="counter" data-target="90" data-suffix="%">0%</span></div>
+              <div class="stat-lbl">Tỷ lệ vào vòng Chung kết</div>
+            </div>
+          </div>
+
+          <!-- Awards Rows -->
+          <div class="awards-list" id="awardsList">
+            <article
+              class="award-row reveal"
+              data-year="2026"
+              data-photo="./assets/team-08.jpg"
+              data-caption="Giải Tiềm năng — Ngày hội Khởi nghiệp &amp; Tìm kiếm Ý tưởng Sáng tạo lần X (2026)"
+            >
+              <div class="award-year">2026</div>
+              <div class="award-main">
+                <span class="tier-pill gold">Giải Tiềm năng</span>
+                <h3>Ngày hội Khởi nghiệp &amp; Tìm kiếm Ý tưởng Sáng tạo lần X</h3>
+                <p>NIIC &amp; Trường Đại học Nguyễn Tất Thành</p>
+              </div>
+              <div class="award-action">
+                <span>Xem ảnh thật</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article
+              class="award-row reveal"
+              data-year="2026"
+              data-photo="./assets/team-02.jpg"
+              data-caption="Giải Tiềm năng (Chung kết) — Cuộc thi Kinh doanh Số lần 1 (2026)"
+            >
+              <div class="award-year">2026</div>
+              <div class="award-main">
+                <span class="tier-pill gold">Giải Tiềm năng (Chung kết)</span>
+                <h3>Cuộc thi Kinh doanh Số lần 1</h3>
+                <p>Khoa Quản trị Kinh doanh &amp; CLB Kinh tế số — ĐH Nguyễn Tất Thành</p>
+              </div>
+              <div class="award-action">
+                <span>Xem ảnh thật</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article
+              class="award-row reveal"
+              data-year="2026"
+              data-photo="./assets/team-07.jpg"
+              data-caption="Vinh danh Dự án Đổi mới Sáng tạo — Từ Giảng đường đến Kinh doanh số (2026)"
+            >
+              <div class="award-year">2026</div>
+              <div class="award-main">
+                <span class="tier-pill special">Vinh danh Đổi mới Sáng tạo</span>
+                <h3>Chuyên đề &amp; Trao giải “Từ Giảng đường đến Kinh doanh số”</h3>
+                <p>IISC, NIIC &amp; Trường Đại học Nguyễn Tất Thành</p>
+              </div>
+              <div class="award-action">
+                <span>Xem ảnh thật</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article
+              class="award-row reveal"
+              data-year="2025"
+              data-photo="./assets/team-01.jpg"
+              data-caption="Giải Ba Chung cuộc — Cuộc thi Học thuật Tài chính &amp; Kinh doanh FBA (2025)"
+            >
+              <div class="award-year">2025</div>
+              <div class="award-main">
+                <span class="tier-pill bronze">Giải Ba Chung cuộc</span>
+                <h3>Cuộc thi Học thuật Tài chính &amp; Kinh doanh FBA</h3>
+                <p>Khoa Quản trị Kinh doanh (FBA)</p>
+              </div>
+              <div class="award-action">
+                <span>Xem ảnh thật</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </article>
+
+            <article
+              class="award-row reveal"
+              data-year="2024"
+              data-photo="./assets/team-11.jpg"
+              data-caption="Top Đội thi Xuất sắc — Business Case &amp; Đấu trường Thương mại Sinh viên (2024)"
+            >
+              <div class="award-year">2024</div>
+              <div class="award-main">
+                <span class="tier-pill silver">Top Đội thi Xuất sắc</span>
+                <h3>Business Case &amp; Đấu trường Thương mại Sinh viên</h3>
+                <p>Liên minh CLB Học thuật &amp; Kinh doanh Sinh viên</p>
+              </div>
+              <div class="award-action">
+                <span>Xem ảnh thật</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Floating cursor preview (Desktop) -->
+        <div class="floating-preview" id="floatingPreview" aria-hidden="true">
+          <img id="floatingPreviewImg" src="" alt="" />
+        </div>
+      </section>
+
+      <!-- SECTION 05: LIÊN HỆ & FOOTER (Dark Tech Grid) -->
+      <section id="contact" class="tw-section tw-dark bg-tech-grid-dark contact-section" data-theme-section="dark">
+        <div class="tw-container contact-grid">
+          <div class="reveal">
+            <p class="tw-mono-eyebrow">05 · KẾT NỐI &amp; HỢP TÁC</p>
+            <h2 class="tw-heading text-white">
+              Sẵn sàng cho sàn đấu <span class="text-crimson">tiếp theo</span>.
+            </h2>
+            <p class="contact-quote">
+              “Bản lĩnh được rèn giũa trên từng sàn đấu — không đến để tham dự, chúng tôi đến để tạo ra khác biệt.”
+            </p>
+
+            <div class="contact-cards">
+              <a href="mailto:contact@tradewarrior.team" class="dark-contact-card">
+                <span>EMAIL</span>
+                <strong>contact@tradewarrior.team</strong>
+              </a>
+              <div class="dark-contact-card">
+                <span>ĐỊA ĐIỂM</span>
+                <strong>TP. Hồ Chí Minh, Việt Nam</strong>
+              </div>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="dark-contact-card">
+                <span>LINKEDIN</span>
+                <strong>linkedin.com/company/trade-warrior</strong>
+              </a>
+            </div>
+          </div>
+
+          <form class="dark-form reveal" id="contactForm" style="--delay: 120ms">
+            <h3>Gửi thông điệp trực tiếp</h3>
+            <div class="field">
+              <label for="senderName">Họ và tên</label>
+              <input id="senderName" type="text" placeholder="Ví dụ: Anh/Chị Minh Anh" required />
+            </div>
+            <div class="field">
+              <label for="senderEmail">Email liên hệ</label>
+              <input id="senderEmail" type="email" placeholder="email@congty.com" required />
+            </div>
+            <div class="field">
+              <label for="senderMsg">Nội dung trao đổi</label>
+              <textarea id="senderMsg" rows="4" placeholder="Cơ hội hợp tác, dự án hoặc kết nối..." required></textarea>
+            </div>
+            <button type="submit" class="tw-btn-primary full">Gửi thông điệp →</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <footer class="tw-footer">
+          <div class="tw-container footer-inner">
+            <p>© <span id="yearNow">2026</span> <strong>NGUYỄN MINH TÂN</strong> · TRADE WARRIOR LEADER</p>
+            <a href="#hero">Lên đầu trang ↑</a>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Project Modal -->
+    <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="closeProjectModal" type="button" aria-label="Đóng">✕</button>
+        <img id="modalImage" src="" alt="" class="modal-image" />
+        <div class="modal-body">
+          <p class="modal-meta" id="modalMeta"></p>
+          <h3 id="modalTitle"></h3>
+          <p id="modalSummary"></p>
+          <div class="modal-impact">
+            <strong>Kết quả &amp; Đóng góp:</strong>
+            <span id="modalImpact"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox-close" id="closeLightbox" type="button" aria-label="Đóng ảnh">✕</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
