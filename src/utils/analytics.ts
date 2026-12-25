@@ -21,8 +21,10 @@ export function initGoogleAnalytics(): void {
 
   initialized = true;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer.push(args);
+  // gtag.js bắt buộc phải nhận native `arguments` object, nếu dùng `...args` (Array) sẽ bị bỏ qua
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
   };
 
   window.gtag('js', new Date());
